@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "author": "Aianbek",
+  "profile_status": "active",
+  "created_at": null,
+  "updated_at": null,
+  "candidate_observations": [
+    "Contrarian hooks may be strongest when a real imperfect prop, laughter, and direct eye contact remain visible.",
+    "Blunt judgments and the signature outro may benefit from an intentionally quiet upper stage.",
+    "Real UI and sources should enter as evidence inside Aianbek's argument, not as a separate product commercial."
+  ],
+  "learned_preferences": [
+    {
+      "status": "explicit",
+      "confirmed_at": "2026-07-21",
+      "rule": "Use source-native evidence and reject a visible generic AI dashboard skin in future work.",
+      "reason": "Aianbek explicitly rejected stripes, generic dark decoration, and AI-looking canvas chrome.",
+      "conditions": ["future vertical tech videos", "upper split treatment"]
+    },
+    {
+      "status": "explicit",
+      "confirmed_at": "2026-07-21",
+      "rule": "Allow visual rest when A-roll is stronger.",
+      "reason": "Do not fill an upper slot merely because it exists.",
+      "conditions": ["strong delivery", "reaction", "verdict", "rest"]
+    }
+  ],
+  "signals": {
+    "carrier": {},
+    "narrative_function": {}
+  },
+  "events": []
+}

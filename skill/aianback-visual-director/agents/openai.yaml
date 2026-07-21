@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aianbek Visual Director"
+  short_description: "Direct evidence-led stories from locked takes"
+  default_prompt: "Use $aianback-visual-director to watch this locked take and create an evidence-led director score before any rendering."

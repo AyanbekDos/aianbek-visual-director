@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "score_id": "replace-with-project-score-id",
+  "created_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "status": "draft",
+  "project": {
+    "title": "Replace with title",
+    "take_path": "C:/absolute/path/to/locked-take.mp4",
+    "duration_seconds": 1.0,
+    "media_duration_seconds": 1.0,
+    "fps": 30,
+    "language": "ru",
+    "observation": {
+      "full_take_watched": false,
+      "audio_review_method": "Replace with actual method",
+      "visual_review_method": "Replace with actual method",
+      "limitations": ["Remove after complete observation"]
+    }
+  },
+  "locks": [
+    {
+      "layer": "speech",
+      "path": "C:/absolute/path/to/word-timings.json",
+      "sha256": "replace-with-64-character-sha256",
+      "mutation_policy": "forbidden",
+      "verification": "pending",
+      "notes": "Spoken words and clean edit boundaries are locked."
+    },
+    {
+      "layer": "audio",
+      "path": "C:/absolute/path/to/locked-take.mp4",
+      "sha256": "replace-with-64-character-sha256",
+      "packet_sha256": "replace-with-64-character-audio-packet-sha256",
+      "mutation_policy": "forbidden",
+      "verification": "pending",
+      "notes": "Authoritative microphone audio remains unchanged."
+    },
+    {
+      "layer": "captions",
+      "path": "C:/absolute/path/to/captions.ass",
+      "sha256": "replace-with-64-character-sha256",
+      "mutation_policy": "forbidden",
+      "verification": "pending",
+      "notes": "Approved caption text and timing remain unchanged."
+    },
+    {
+      "layer": "webcam_framing",
+      "path": "C:/absolute/path/to/locked-take.mp4",
+      "sha256": "replace-with-64-character-sha256",
+      "mutation_policy": "forbidden",
+      "verification": "pending",
+      "notes": "Approved lower-panel webcam framing remains unchanged."
+    },
+    {
+      "layer": "safe_composition",
+      "path": "C:/absolute/path/to/compose-script.py",
+      "sha256": "replace-with-64-character-sha256",
+      "mutation_policy": "forbidden",
+      "verification": "pending",
+      "notes": "Project-specific safe layout overrides generic defaults."
+    }
+  ],
+  "supporting_inputs": [],
+  "editorial_intent": {
+    "thesis": "Replace with the film's central reframe",
+    "audience": "Replace with audience",
+    "audience_shift": "from ... to ...",
+    "author_voice_notes": [],
+    "success_tests": []
+  },
+  "viewer_state_arc": [
+    {
+      "id": "phase-01",
+      "start": 0.0,
+      "end": 1.0,
+      "state_in": "neutral",
+      "dramatic_question": "What should the viewer need answered?",
+      "state_out": "curious",
+      "payoff": "Describe the perceptible payoff",
+      "evidence_density": "quiet"
+    }
+  ],
+  "global_rhythm": {
+    "strategy": "Replace with whole-film rhythm strategy",
+    "active_carrier_seconds": 0.0,
+    "rest_seconds": 1.0,
+    "rest_ratio": 1.0,
+    "motifs": [],
+    "transition_language": [],
+    "anti_repetition_rules": []
+  },
+  "evidence_requirements": [],
+  "decisions": [
+    {
+      "id": "d01-rest",
+      "start": 0.0,
+      "end": 1.0,
+      "narrative_function": "hook",
+      "carrier": "a_roll_rest",
+      "spoken_anchor": {
+        "start": 0.0,
+        "end": 1.0,
+        "text": "[silence or exact locked words]",
+        "timing_source": "Replace with timing artifact"
+      },
+      "viewer_state_in": "neutral",
+      "viewer_state_out": "curious",
+      "creative_job": "Let the performance establish the film.",
+      "why_now": "The take opens here.",
+      "why_this_carrier": "A-roll is the strongest carrier.",
+      "why_not_rest": null,
+      "why_a_roll_wins": "Replace with observed performance reason.",
+      "proof_question": null,
+      "observable_outcome": "The viewer attends to Aianbek without competing top content.",
+      "choreography": [
+        {
+          "stage": "rest",
+          "start": 0.0,
+          "end": 1.0,
+          "description": "Quiet upper stage; no authored copy or motion."
+        }
+      ],
+      "attention": {
+        "primary_cues": 0,
+        "support_cues": 0,
+        "plan": "Keep attention on A-roll."
+      },
+      "onscreen_copy": [],
+      "source_ids": [],
+      "truth_status": "not_needed",
+      "fallback": {
+        "carrier": "a_roll_rest",
+        "trigger": "Always valid",
+        "description": "Remain on rest."
+      },
+      "risk_flags": [],
+      "confidence": 0.5
+    }
+  ],
+  "truth_gate": {
+    "release_status": "not_for_release",
+    "conflicts": [],
+    "required_resolutions": ["Complete observation and editorial review"]
+  },
+  "handoff": {
+    "execution_skill": "aianback-webcam-split-montage",
+    "creative_authority": "director_score",
+    "visual_plan_schema": "2.0",
+    "surface_style": "source_native",
+    "timing_tolerance_seconds": 0.25,
+    "preserve_rests": true,
+    "forbid": [
+      "mutating locked speech, audio, captions, webcam framing, or safe composition",
+      "fabricating real UI, sources, tests, metrics, or logos",
+      "filling an approved rest without director review",
+      "adding permanent gradients, grids, cyan glow, glass cards, pseudo-HUD chrome, decorative footers, or a visible seam"
+    ],
+    "required_outputs": [
+      "visual_plan.json v2",
+      "source_ledger.json",
+      "silent top timeline",
+      "safe composite QA"
+    ]
+  }
+}
