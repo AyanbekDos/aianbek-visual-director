@@ -9,8 +9,9 @@
 5. Evidence requirements
 6. Decision records
 7. Truth and release gate
-8. Execution handoff
-9. Validation
+8. Audience-surface gate
+9. Execution handoff
+10. Validation
 
 ## 1. Purpose
 
@@ -38,6 +39,7 @@ Required keys:
   "global_rhythm": {},
   "evidence_requirements": [],
   "decisions": [],
+  "audience_surface_gate": {},
   "truth_gate": {},
   "handoff": {}
 }
@@ -198,8 +200,8 @@ Required fields:
   "why_this_carrier": "The real handwritten object is already in the take.",
   "why_not_rest": "A top macro makes the existing proof readable without inventing material.",
   "why_a_roll_wins": null,
-  "proof_question": "Is the ideal prompt being treated as a real object to discard?",
-  "observable_outcome": "The handwritten sheet is readable before the laugh.",
+  "proof_question": "Is the claimed artifact physically present and readable?",
+  "observable_outcome": "The real artifact is readable before the reaction.",
   "choreography": [],
   "attention": {"primary_cues": 0, "support_cues": 0, "plan": "The prop is the target."},
   "onscreen_copy": [],
@@ -304,7 +306,42 @@ Allowed release states:
 
 A score containing `locked_conflict` cannot be `ready_for_execution` or `approved_for_release` until the conflict is resolved explicitly.
 
-## 8. Execution handoff
+## 8. Audience-surface gate
+
+Every score requires:
+
+```json
+{
+  "status": "pending",
+  "review_skill": "review-public-copy",
+  "reviewed_decision_ids": [],
+  "zero_context_test": "pending",
+  "context_leak_scan": {
+    "status": "pending",
+    "targets": [],
+    "findings": []
+  },
+  "audience_questions": [],
+  "backstage_exclusions": [],
+  "required_resolutions": ["Review the complete audience-visible surface"]
+}
+```
+
+Allowed gate and zero-context states are `pending`, `pass`, and `blocked`. The scan also permits `not_applicable` only while the score remains non-executable.
+
+Use `references/AUDIENCE_SURFACE_GATE.md` and invoke `$review-public-copy` when installed. Review locked speech and captions, authored copy, source crops, visible UI state, mechanism labels, fact cards, and cross-cut meaning as one surface.
+
+A `pass` requires:
+
+- every decision id in `reviewed_decision_ids` exactly once;
+- `zero_context_test: pass`;
+- `context_leak_scan.status: pass` with at least one exact target and no findings;
+- non-empty `audience_questions` and `backstage_exclusions`;
+- no `required_resolutions`.
+
+`ready_for_execution`, `approved_for_release`, or score status `approved` requires an audience-surface pass. Acquisition introduces new crops and UI state, so the execution layer must repeat the gate before render approval.
+
+## 9. Execution handoff
 
 Required fields:
 
@@ -333,7 +370,9 @@ Execution must preserve score intent. Any carrier substitution, filled rest, cha
 
 For `source_native`, include generic dashboard skin in `forbid`: permanent gradients, grids or stripes, cyan glow, glass-card shells, pseudo-HUD labels, status pills, decorative footers, and a visible seam. These are not evidence carriers.
 
-## 9. Validation
+Also forbid audience leakage of prompts, chat history, internal paths or filenames, debug state, private account chrome, production notes, and unexplained agent terminology. Add an `audience_surface_qa` artifact to `required_outputs`.
+
+## 10. Validation
 
 Run:
 

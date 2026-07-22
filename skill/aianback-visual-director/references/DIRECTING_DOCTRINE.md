@@ -239,6 +239,20 @@ Rules:
 
 ## 7. Truth and lock protection
 
+### Audience-surface gate
+
+Truth is not sufficient when a frame exposes the production conversation instead of serving the viewer. Before approving a score or a completed visual plan, run `$review-public-copy` across the complete audience-visible surface: locked speech and captions, authored labels, source crops, visible UI state, URLs, filenames, mechanism copy, fact cards, title surfaces, and the meaning created by juxtaposition.
+
+Separate:
+
+- public facts and explanations the viewer needs;
+- backstage context that must remain private or internal;
+- the viewer's likely next questions at each dramatic phase.
+
+Run the zero-context test. A first-time viewer must understand what the material is, why it appears now, and what conclusion it supports without access to prompts, chat history, project paths, agent instructions, debug state, or production notes.
+
+Do not rewrite a locked line to force a pass. Record the conflict, avoid amplifying it visually, and block release when the locked surface could mislead or leak context. A score-stage pass must be repeated after real UI, source crops, labels, and composite frames exist.
+
 ### Evidence states
 
 - `verified`: authoritative source supports the exact shown scope.

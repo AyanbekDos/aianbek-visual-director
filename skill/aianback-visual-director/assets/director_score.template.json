@@ -137,6 +137,22 @@
       "confidence": 0.5
     }
   ],
+  "audience_surface_gate": {
+    "status": "pending",
+    "review_skill": "review-public-copy",
+    "reviewed_decision_ids": [],
+    "zero_context_test": "pending",
+    "context_leak_scan": {
+      "status": "pending",
+      "targets": [],
+      "findings": []
+    },
+    "audience_questions": [],
+    "backstage_exclusions": [],
+    "required_resolutions": [
+      "Review the complete audience-visible surface"
+    ]
+  },
   "truth_gate": {
     "release_status": "not_for_release",
     "conflicts": [],
@@ -153,13 +169,15 @@
       "mutating locked speech, audio, captions, webcam framing, or safe composition",
       "fabricating real UI, sources, tests, metrics, or logos",
       "filling an approved rest without director review",
-      "adding permanent gradients, grids, cyan glow, glass cards, pseudo-HUD chrome, decorative footers, or a visible seam"
+      "adding permanent gradients, grids, cyan glow, glass cards, pseudo-HUD chrome, decorative footers, or a visible seam",
+      "leaking prompts, chat history, internal paths or filenames, debug state, private account chrome, production notes, or unexplained agent terminology"
     ],
     "required_outputs": [
       "visual_plan.json v2",
       "source_ledger.json",
       "silent top timeline",
-      "safe composite QA"
+      "safe composite QA",
+      "audience_surface_qa"
     ]
   }
 }

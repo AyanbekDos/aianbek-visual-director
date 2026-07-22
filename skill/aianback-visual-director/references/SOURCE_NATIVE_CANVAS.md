@@ -48,5 +48,6 @@ Before approving a carrier, ask:
 2. Is every overlay doing a specific evidence or attention job?
 3. Would the moment become stronger if the upper stage simply held or rested?
 4. When blurred or viewed silently, does the frame read as the actual material or as a generic AI dashboard?
+5. Does the crop serve a first-time viewer without exposing account state, internal filenames, prompts, chat residue, or production-only labels?
 
 If the system is more visible than the evidence, subtract the system.

@@ -18,7 +18,8 @@ This skill separates creative judgment from execution:
 4. Start every interval from visual rest.
 5. Add one evidence carrier only when it changes understanding or trust.
 6. Preserve real UI, documents, physical proof, and sources in their native visual world.
-7. Validate the resulting `director-score.json` before capture or rendering.
+7. Remove backstage AI context from every viewer-facing word, crop, UI state, and juxtaposition.
+8. Validate the resulting `director-score.json` before capture or rendering.
 
 ## What it decides
 
@@ -54,11 +55,13 @@ See [`SOURCE_NATIVE_CANVAS.md`](skill/aianback-visual-director/references/SOURCE
 
 ## Install
 
-Copy `skill/aianback-visual-director` into your Codex skills directory:
+The Visual Director includes a fail-closed audience-surface gate. Copy the skill folder into your Codex skills directory:
 
 ```text
 ~/.codex/skills/aianback-visual-director
 ```
+
+If `$review-public-copy` is installed, Visual Director invokes it for the full viewer-facing review. Standalone installations use the bundled `AUDIENCE_SURFACE_GATE.md` contract and remain blocked until the same zero-context and context-leak checks pass.
 
 Then ask Codex to use `$aianback-visual-director` on a complete take.
 
@@ -67,13 +70,16 @@ Then ask Codex to use `$aianback-visual-director` on a complete take.
 1. Copy `assets/director_score.template.json` into the video project.
 2. Provide the complete take and identify the locked audio, captions, webcam crop, and safe composition.
 3. Let the skill perform its full-take passes and write the score.
-4. Validate it:
+4. Run the audience-surface gate over every decision. A first-time viewer must understand each visible element without access to prompts, chat history, local paths, account state, or production notes.
+5. Validate it:
 
 ```bash
 python scripts/validate_director_score.py path/to/director-score.json --strict
 ```
 
-5. Approve the score before any execution layer acquires sources or renders visuals.
+6. Approve the score before any execution layer acquires sources or renders visuals.
+
+After real sources and UI states are captured, run the audience-surface gate again on the actual crops, labels, captions, and representative composite frames. A score-stage pass does not automatically approve newly acquired material.
 
 The optional `aianback-webcam-split-montage` skill can execute the score. Another capture/render pipeline can do the same if it preserves the score's carrier, timing, truth, rest, and locked-layer constraints.
 

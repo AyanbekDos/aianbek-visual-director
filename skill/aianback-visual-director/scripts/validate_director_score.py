@@ -58,6 +58,8 @@ SOURCE_TYPES = {"authorized_capture", "official_source", "physical_artifact", "c
 ACQUISITION_STATUSES = {"planned", "ready", "blocked", "not_applicable"}
 DENSITIES = {"quiet", "light", "medium", "dense"}
 CHOREOGRAPHY_STAGES = {"establish", "guide", "action", "result", "hold", "rest", "transition"}
+AUDIENCE_GATE_STATUSES = {"pending", "pass", "blocked"}
+CONTEXT_SCAN_STATUSES = {"pending", "pass", "blocked", "not_applicable"}
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -397,6 +399,100 @@ def validate_decisions(
     return active_seconds, rest_seconds, proof_carriers
 
 
+def validate_audience_surface_gate(
+    report: Report,
+    gate: Any,
+    decisions: Any,
+) -> str | None:
+    required = {
+        "status",
+        "review_skill",
+        "reviewed_decision_ids",
+        "zero_context_test",
+        "context_leak_scan",
+        "audience_questions",
+        "backstage_exclusions",
+        "required_resolutions",
+    }
+    if not require_keys(report, gate, required, "audience_surface_gate"):
+        return None
+
+    status = gate.get("status")
+    if status not in AUDIENCE_GATE_STATUSES:
+        report.error(f"audience_surface_gate.status invalid: {status!r}")
+    if gate.get("review_skill") != "review-public-copy":
+        report.error("audience_surface_gate.review_skill must be 'review-public-copy'")
+
+    decision_ids = [
+        item.get("id")
+        for item in decisions
+        if isinstance(item, dict) and nonempty_string(item.get("id"))
+    ] if isinstance(decisions, list) else []
+    reviewed_ids = gate.get("reviewed_decision_ids")
+    if not isinstance(reviewed_ids, list) or not all(nonempty_string(item) for item in reviewed_ids):
+        report.error("audience_surface_gate.reviewed_decision_ids must be an array of non-empty strings")
+        reviewed_ids = []
+    elif len(reviewed_ids) != len(set(reviewed_ids)):
+        report.error("audience_surface_gate.reviewed_decision_ids contains duplicates")
+    unknown = sorted(set(reviewed_ids) - set(decision_ids))
+    if unknown:
+        report.error(
+            "audience_surface_gate.reviewed_decision_ids contains unknown ids: "
+            + ", ".join(unknown)
+        )
+
+    zero_context = gate.get("zero_context_test")
+    if zero_context not in AUDIENCE_GATE_STATUSES:
+        report.error(f"audience_surface_gate.zero_context_test invalid: {zero_context!r}")
+
+    scan = gate.get("context_leak_scan")
+    scan_status = None
+    if require_keys(report, scan, {"status", "targets", "findings"}, "audience_surface_gate.context_leak_scan"):
+        scan_status = scan.get("status")
+        if scan_status not in CONTEXT_SCAN_STATUSES:
+            report.error(
+                "audience_surface_gate.context_leak_scan.status invalid: "
+                f"{scan_status!r}"
+            )
+        targets = scan.get("targets")
+        findings = scan.get("findings")
+        if not isinstance(targets, list) or not all(nonempty_string(item) for item in targets):
+            report.error("audience_surface_gate.context_leak_scan.targets must be an array of non-empty strings")
+            targets = []
+        if not isinstance(findings, list) or not all(nonempty_string(item) for item in findings):
+            report.error("audience_surface_gate.context_leak_scan.findings must be an array of non-empty strings")
+            findings = []
+        if scan_status == "pass" and not targets:
+            report.error("a passed context-leak scan requires at least one exact target")
+        if scan_status == "pass" and findings:
+            report.error("a passed context-leak scan cannot contain findings")
+        if scan_status == "blocked" and not findings:
+            report.error("a blocked context-leak scan must name at least one finding")
+
+    for key in ("audience_questions", "backstage_exclusions", "required_resolutions"):
+        value = gate.get(key)
+        if not isinstance(value, list) or not all(nonempty_string(item) for item in value):
+            report.error(f"audience_surface_gate.{key} must be an array of non-empty strings")
+
+    if status == "pass":
+        if set(reviewed_ids) != set(decision_ids) or len(reviewed_ids) != len(decision_ids):
+            report.error("a passed audience-surface gate must review every decision exactly once")
+        if zero_context != "pass":
+            report.error("a passed audience-surface gate requires zero_context_test 'pass'")
+        if scan_status != "pass":
+            report.error("a passed audience-surface gate requires context_leak_scan.status 'pass'")
+        if not gate.get("audience_questions"):
+            report.error("a passed audience-surface gate requires audience_questions")
+        if not gate.get("backstage_exclusions"):
+            report.error("a passed audience-surface gate requires backstage_exclusions")
+        if gate.get("required_resolutions"):
+            report.error("a passed audience-surface gate cannot have required_resolutions")
+    elif not gate.get("required_resolutions"):
+        report.error("a pending or blocked audience-surface gate must name required_resolutions")
+
+    return status if status in AUDIENCE_GATE_STATUSES else None
+
+
 def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]:
     report = Report()
     stats: dict[str, float | int | bool] = {
@@ -418,6 +514,7 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
         "global_rhythm",
         "evidence_requirements",
         "decisions",
+        "audience_surface_gate",
         "truth_gate",
         "handoff",
     }
@@ -519,6 +616,11 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
     active, rest, proof_count = validate_decisions(report, payload.get("decisions"), duration, sources) if duration else (0, 0, 0)
     decisions = payload.get("decisions")
     stats["decisions"] = len(decisions) if isinstance(decisions, list) else 0
+    audience_gate_status = validate_audience_surface_gate(
+        report,
+        payload.get("audience_surface_gate"),
+        decisions,
+    )
     total = active + rest
     rest_ratio = rest / total if total > 0 else 0.0
     stats["rest_ratio"] = rest_ratio
@@ -602,6 +704,14 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
             report.error("locked_conflict requires truth_gate.release_status 'blocked_pending_editorial_decision'")
         if payload.get("status") != "blocked_pending_editorial_decision":
             report.error("locked_conflict requires score status 'blocked_pending_editorial_decision'")
+
+    if payload.get("status") == "approved" and audience_gate_status != "pass":
+        report.error("approved score requires audience_surface_gate.status 'pass'")
+    if release_status in {"ready_for_execution", "approved_for_release"} and audience_gate_status != "pass":
+        report.error(
+            f"truth_gate.release_status {release_status!r} requires "
+            "audience_surface_gate.status 'pass'"
+        )
 
     handoff = payload.get("handoff")
     if require_keys(
