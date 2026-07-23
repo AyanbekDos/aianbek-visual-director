@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import Any
 
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.2"
+SUPPORTED_SCHEMA_VERSIONS = {"1.0", "1.1", "1.2"}
 REQUIRED_LOCKS = {"speech", "audio", "captions", "webcam_framing", "safe_composition"}
 SCORE_STATUSES = {"draft", "editorial_review", "approved", "blocked_pending_editorial_decision"}
 RELEASE_STATUSES = {
@@ -24,6 +25,10 @@ RELEASE_STATUSES = {
 CARRIERS = {
     "a_roll_rest",
     "reaction_punchline",
+    "reaction_meme",
+    "semantic_broll",
+    "editorial_still",
+    "generated_metaphor",
     "real_ui",
     "physical_proof",
     "source_evidence",
@@ -31,7 +36,17 @@ CARRIERS = {
     "fact_card",
 }
 REST_CARRIERS = {"a_roll_rest", "reaction_punchline"}
-SOURCE_CARRIERS = {"real_ui", "physical_proof", "source_evidence", "mechanism", "fact_card"}
+SOURCE_CARRIERS = {
+    "reaction_meme",
+    "semantic_broll",
+    "editorial_still",
+    "generated_metaphor",
+    "real_ui",
+    "physical_proof",
+    "source_evidence",
+    "mechanism",
+    "fact_card",
+}
 NARRATIVE_FUNCTIONS = {
     "hook",
     "curiosity",
@@ -54,12 +69,51 @@ TRUTH_STATUSES = {
     "locked_conflict",
     "not_needed",
 }
-SOURCE_TYPES = {"authorized_capture", "official_source", "physical_artifact", "conceptual_only", "none"}
+SOURCE_TYPES = {
+    "authorized_capture",
+    "official_source",
+    "physical_artifact",
+    "conceptual_only",
+    "licensed_media",
+    "generated_asset",
+    "none",
+}
 ACQUISITION_STATUSES = {"planned", "ready", "blocked", "not_applicable"}
 DENSITIES = {"quiet", "light", "medium", "dense"}
 CHOREOGRAPHY_STAGES = {"establish", "guide", "action", "result", "hold", "rest", "transition"}
+LAYOUT_MODES = {"split_safe", "a_roll_expand", "proof_expand", "presenter_cutout", "source_frame_inset"}
+PRESENTER_VISIBILITY_POLICIES = {
+    "persistent_source_frame",
+    "adaptive_source_frame",
+    "adaptive_cutout_authorized",
+}
 AUDIENCE_GATE_STATUSES = {"pending", "pass", "blocked"}
 CONTEXT_SCAN_STATUSES = {"pending", "pass", "blocked", "not_applicable"}
+UPPER_SLOT_ROLES = {
+    "illustration",
+    "evidence",
+    "mechanism",
+    "data",
+    "identity",
+    "reaction",
+    "continuation",
+    "micro_rest",
+}
+VISUAL_RELATIONS = {"prove", "explain", "externalize", "contrast", "punctuate", "bridge", "none"}
+UPPER_SLOT_ROLE_COMPATIBILITY = {
+    "a_roll_rest": {"micro_rest"},
+    "reaction_punchline": {"reaction", "continuation"},
+    "reaction_meme": {"reaction", "illustration"},
+    "semantic_broll": {"illustration", "reaction", "continuation"},
+    "editorial_still": {"illustration", "data", "identity", "reaction", "continuation"},
+    "generated_metaphor": {"illustration", "mechanism"},
+    "real_ui": {"evidence", "identity", "continuation"},
+    "physical_proof": {"evidence", "mechanism", "continuation"},
+    "source_evidence": {"evidence", "data", "identity", "continuation"},
+    "mechanism": {"mechanism", "continuation"},
+    "fact_card": {"data", "identity", "continuation"},
+}
+SOURCE_CAPTION_CARRIERS = {"real_ui", "source_evidence", "fact_card"}
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -269,11 +323,14 @@ def validate_decisions(
     decisions: Any,
     duration: float,
     sources: dict[str, dict[str, Any]],
+    layout_states: Any = None,
+    schema_version: str | None = None,
 ) -> tuple[float, float, int]:
     items = validate_contiguous(report, decisions, duration, "decisions")
     active_seconds = 0.0
     rest_seconds = 0.0
     proof_carriers = 0
+    source_use_count: dict[str, int] = {}
     required = {
         "id",
         "start",
@@ -315,6 +372,50 @@ def validate_decisions(
             proof_carriers += int(carrier in {"real_ui", "physical_proof", "source_evidence"})
         if decision.get("narrative_function") not in NARRATIVE_FUNCTIONS:
             report.error(f"{where}.narrative_function invalid: {decision.get('narrative_function')!r}")
+        if schema_version == "1.2":
+            upper_slot = decision.get("upper_slot_unit")
+            if require_keys(
+                report,
+                upper_slot,
+                {
+                    "role",
+                    "paragraph_idea",
+                    "visual_relation",
+                    "source_caption",
+                    "exit_condition",
+                },
+                f"{where}.upper_slot_unit",
+            ):
+                role = upper_slot.get("role")
+                relation = upper_slot.get("visual_relation")
+                if role not in UPPER_SLOT_ROLES:
+                    report.error(f"{where}.upper_slot_unit.role invalid: {role!r}")
+                elif role not in UPPER_SLOT_ROLE_COMPATIBILITY.get(str(carrier), set()):
+                    report.error(
+                        f"{where}.upper_slot_unit.role {role!r} is incompatible with carrier {carrier!r}"
+                    )
+                if relation not in VISUAL_RELATIONS:
+                    report.error(f"{where}.upper_slot_unit.visual_relation invalid: {relation!r}")
+                elif relation == "none" and carrier != "a_roll_rest":
+                    report.error(
+                        f"{where}.upper_slot_unit.visual_relation 'none' is allowed only for a_roll_rest"
+                    )
+                elif relation != "none" and carrier == "a_roll_rest":
+                    report.error(
+                        f"{where}.upper_slot_unit for a_roll_rest must use visual_relation 'none'"
+                    )
+                for key in ("paragraph_idea", "exit_condition"):
+                    if not nonempty_string(upper_slot.get(key)):
+                        report.error(f"{where}.upper_slot_unit.{key} must be non-empty")
+                source_caption = upper_slot.get("source_caption")
+                if source_caption is not None and not nonempty_string(source_caption):
+                    report.error(
+                        f"{where}.upper_slot_unit.source_caption must be null or a non-empty string"
+                    )
+                if carrier in SOURCE_CAPTION_CARRIERS and not nonempty_string(source_caption):
+                    report.error(
+                        f"{where}.upper_slot_unit.source_caption is required for carrier {carrier!r}"
+                    )
         truth = decision.get("truth_status")
         if truth not in TRUTH_STATUSES:
             report.error(f"{where}.truth_status invalid: {truth!r}")
@@ -360,6 +461,8 @@ def validate_decisions(
         for source_id in source_ids:
             if source_id not in sources:
                 report.error(f"{where}.source_ids references unknown id {source_id!r}")
+            else:
+                source_use_count[source_id] = source_use_count.get(source_id, 0) + 1
         if carrier in SOURCE_CARRIERS and not source_ids:
             report.error(f"{where} active carrier {carrier} requires source_ids")
         if carrier in REST_CARRIERS:
@@ -392,10 +495,39 @@ def validate_decisions(
         if not isinstance(decision.get("risk_flags"), list):
             report.error(f"{where}.risk_flags must be an array")
         validate_choreography(report, decision, where)
-        if carrier not in REST_CARRIERS and span < 1.0:
+        expanded_a_roll = False
+        if isinstance(layout_states, list):
+            expanded_a_roll = any(
+                isinstance(state, dict)
+                and state.get("mode") == "a_roll_expand"
+                and is_number(state.get("start"))
+                and is_number(state.get("end"))
+                and float(state["start"]) <= float(decision["start"]) + 0.03
+                and float(state["end"]) >= float(decision["end"]) - 0.03
+                for state in layout_states
+            )
+        if carrier == "a_roll_rest" and span > 1.2 + 1e-6 and not expanded_a_roll:
+            report.error(
+                f"{where} leaves the persistent upper stage empty for {span:.2f}s; "
+                "a_roll_rest may exceed 1.20s only inside an a_roll_expand layout state"
+            )
+        if carrier == "reaction_meme" and not 0.5 <= span <= 2.0:
+            report.warn(f"{where} reaction_meme lasts {span:.2f}s; target 0.50-2.00s")
+        if carrier == "source_evidence" and span > 4.0:
+            report.warn(
+                f"{where} source_evidence lasts {span:.2f}s; verify the viewer is not being asked to read a dense page"
+            )
+        if carrier == "editorial_still" and span > 5.0:
+            report.warn(f"{where} editorial_still lasts {span:.2f}s; add a meaningful crop change or new carrier")
+        if carrier not in REST_CARRIERS and carrier != "reaction_meme" and span < 1.0:
             report.warn(f"{where} active carrier lasts only {span:.2f}s")
         if carrier not in REST_CARRIERS and span > 15.0:
             report.warn(f"{where} active carrier lasts {span:.2f}s; verify it remains coherent")
+    for source_id, count in sorted(source_use_count.items()):
+        if count > 2:
+            report.warn(
+                f"source {source_id!r} appears in {count} decisions; repeat only when each appearance creates a new payoff"
+            )
     return active_seconds, rest_seconds, proof_carriers
 
 
@@ -498,9 +630,14 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
     stats: dict[str, float | int | bool] = {
         "decisions": 0,
         "phases": 0,
+        "paragraphs": 0,
         "rest_ratio": 0.0,
         "observation_limited": False,
     }
+    if not isinstance(payload, dict):
+        report.error("root must be an object")
+        return report, stats
+    schema_version = payload.get("schema_version")
     top_keys = {
         "schema_version",
         "score_id",
@@ -518,10 +655,14 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
         "truth_gate",
         "handoff",
     }
+    if schema_version in {"1.1", "1.2"}:
+        top_keys.add("layout_rhythm")
+    if schema_version == "1.2":
+        top_keys.add("upper_stage_grammar")
     if not require_keys(report, payload, top_keys, "root"):
         return report, stats
-    if payload.get("schema_version") != SCHEMA_VERSION:
-        report.error(f"schema_version must be {SCHEMA_VERSION!r}")
+    if schema_version not in SUPPORTED_SCHEMA_VERSIONS:
+        report.error(f"schema_version must be one of {sorted(SUPPORTED_SCHEMA_VERSIONS)}")
     if not nonempty_string(payload.get("score_id")) or not nonempty_string(payload.get("created_at")):
         report.error("score_id and created_at must be non-empty strings")
     if payload.get("status") not in SCORE_STATUSES:
@@ -612,8 +753,79 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
         if phase.get("evidence_density") not in DENSITIES:
             report.error(f"{where}.evidence_density invalid: {phase.get('evidence_density')!r}")
 
+    if schema_version == "1.2":
+        grammar = payload.get("upper_stage_grammar")
+        if require_keys(
+            report,
+            grammar,
+            {
+                "layout_contract",
+                "paragraph_strategy",
+                "sequence_strategy",
+                "caption_policy",
+                "paragraphs",
+            },
+            "upper_stage_grammar",
+        ):
+            if grammar.get("layout_contract") != "persistent_split_top_visuals_bottom_presenter":
+                report.error(
+                    "upper_stage_grammar.layout_contract must be "
+                    "'persistent_split_top_visuals_bottom_presenter'"
+                )
+            for key in ("paragraph_strategy", "sequence_strategy", "caption_policy"):
+                if not nonempty_string(grammar.get(key)):
+                    report.error(f"upper_stage_grammar.{key} must be non-empty")
+            caption_policy = str(grammar.get("caption_policy", "")).lower()
+            if "locked" not in caption_policy or "separate" not in caption_policy:
+                report.error(
+                    "upper_stage_grammar.caption_policy must state that locked captions remain separate"
+                )
+            paragraphs = (
+                validate_contiguous(
+                    report,
+                    grammar.get("paragraphs"),
+                    duration,
+                    "upper_stage_grammar.paragraphs",
+                )
+                if duration
+                else []
+            )
+            stats["paragraphs"] = len(paragraphs)
+            for index, paragraph in enumerate(paragraphs):
+                where = f"upper_stage_grammar.paragraphs[{index}]"
+                if not require_keys(
+                    report,
+                    paragraph,
+                    {
+                        "id",
+                        "start",
+                        "end",
+                        "controlling_idea",
+                        "viewer_question",
+                        "upper_slot_job",
+                    },
+                    where,
+                ):
+                    continue
+                for key in ("controlling_idea", "viewer_question", "upper_slot_job"):
+                    if not nonempty_string(paragraph.get(key)):
+                        report.error(f"{where}.{key} must be non-empty")
+
     sources = validate_sources(report, payload.get("evidence_requirements"))
-    active, rest, proof_count = validate_decisions(report, payload.get("decisions"), duration, sources) if duration else (0, 0, 0)
+    declared_layout = payload.get("layout_rhythm")
+    declared_layout_states = declared_layout.get("states") if isinstance(declared_layout, dict) else None
+    active, rest, proof_count = (
+        validate_decisions(
+            report,
+            payload.get("decisions"),
+            duration,
+            sources,
+            declared_layout_states,
+            str(schema_version),
+        )
+        if duration
+        else (0, 0, 0)
+    )
     decisions = payload.get("decisions")
     stats["decisions"] = len(decisions) if isinstance(decisions, list) else 0
     audience_gate_status = validate_audience_surface_gate(
@@ -626,8 +838,10 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
     stats["rest_ratio"] = rest_ratio
     if proof_count == 0:
         report.warn("score contains no real_ui, physical_proof, or source_evidence decision")
-    if total > 0 and rest_ratio < 0.15:
-        report.warn(f"visual rest ratio is only {rest_ratio:.1%}")
+    if schema_version == "1.0" and total > 0 and rest_ratio > 0.12:
+        report.warn(
+            f"empty/rest ratio is {rest_ratio:.1%}; persistent split targets no more than 12% micro-rest"
+        )
     rhythm = payload.get("global_rhythm")
     if require_keys(
         report,
@@ -652,6 +866,67 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
         for key in ("motifs", "transition_language", "anti_repetition_rules"):
             if not isinstance(rhythm.get(key), list) or not rhythm.get(key):
                 report.error(f"global_rhythm.{key} must be a non-empty array")
+
+    if schema_version in {"1.1", "1.2"}:
+        layout = payload.get("layout_rhythm")
+        if require_keys(
+            report,
+            layout,
+            {
+                "strategy",
+                "target_profile",
+                "presenter_visibility_policy",
+                "states",
+                "fixed_layout_approval",
+            },
+            "layout_rhythm",
+        ):
+            if not nonempty_string(layout.get("strategy")):
+                report.error("layout_rhythm.strategy must be non-empty")
+            if not nonempty_string(layout.get("target_profile")):
+                report.error("layout_rhythm.target_profile must be non-empty")
+            visibility_policy = layout.get("presenter_visibility_policy")
+            if visibility_policy not in PRESENTER_VISIBILITY_POLICIES:
+                report.error(
+                    "layout_rhythm.presenter_visibility_policy must be one of "
+                    f"{sorted(PRESENTER_VISIBILITY_POLICIES)}"
+                )
+            states = validate_contiguous(report, layout.get("states"), duration, "layout_rhythm.states")
+            modes: set[str] = set()
+            for index, state in enumerate(states):
+                where = f"layout_rhythm.states[{index}]"
+                if not require_keys(report, state, {"start", "end", "mode", "reason"}, where):
+                    continue
+                mode = state.get("mode")
+                if mode not in LAYOUT_MODES:
+                    report.error(f"{where}.mode must be one of {sorted(LAYOUT_MODES)}")
+                    continue
+                modes.add(str(mode))
+                if not nonempty_string(state.get("reason")):
+                    report.error(f"{where}.reason must name the attention or comprehension job")
+                if mode == "presenter_cutout" and visibility_policy != "adaptive_cutout_authorized":
+                    report.error(f"{where} requires presenter_visibility_policy 'adaptive_cutout_authorized'")
+                if schema_version == "1.2" and mode != "split_safe":
+                    report.error(f"{where} schema 1.2 requires mode 'split_safe'")
+                span = float(state["end"]) - float(state["start"])
+                if span > 30:
+                    report.warn(f"{where} holds {mode!r} for {span:.2f}s; review whether the canvas has become a template")
+            approval = layout.get("fixed_layout_approval")
+            fixed_approved = (
+                isinstance(approval, dict)
+                and approval.get("status") == "approved"
+                and nonempty_string(approval.get("reason"))
+            )
+            if schema_version == "1.1" and duration > 30 and len(modes) < 2 and not fixed_approved:
+                report.error(
+                    "layout_rhythm uses one fixed layout for a master longer than 30s; "
+                    "add a meaningful second state or explicit fixed_layout_approval"
+                )
+            if schema_version == "1.2" and visibility_policy != "persistent_source_frame":
+                report.error(
+                    "schema 1.2 requires layout_rhythm.presenter_visibility_policy "
+                    "'persistent_source_frame'"
+                )
 
     truth_gate = payload.get("truth_gate")
     conflicts: list[Any] = []
@@ -714,23 +989,21 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
         )
 
     handoff = payload.get("handoff")
-    if require_keys(
-        report,
-        handoff,
-        {
-            "execution_skill",
-            "creative_authority",
-            "visual_plan_schema",
-            "surface_style",
-            "timing_tolerance_seconds",
-            "preserve_rests",
-            "forbid",
-            "required_outputs",
-        },
-        "handoff",
-    ):
-        if handoff.get("execution_skill") != "aianback-webcam-split-montage":
-            report.error("handoff.execution_skill must be 'aianback-webcam-split-montage'")
+    handoff_keys = {
+        "execution_skill",
+        "creative_authority",
+        "visual_plan_schema",
+        "surface_style",
+        "timing_tolerance_seconds",
+        "preserve_rests",
+        "forbid",
+        "required_outputs",
+    }
+    if schema_version in {"1.1", "1.2"}:
+        handoff_keys.add("platform_safe_profile")
+    if require_keys(report, handoff, handoff_keys, "handoff"):
+        if not nonempty_string(handoff.get("execution_skill")):
+            report.error("handoff.execution_skill must name the compatible execution pipeline")
         if handoff.get("creative_authority") != "director_score":
             report.error("handoff.creative_authority must be 'director_score'")
         if handoff.get("visual_plan_schema") != "2.0":
@@ -740,6 +1013,8 @@ def validate_score(payload: Any) -> tuple[Report, dict[str, float | int | bool]]
             "legacy_framed",
         }:
             report.error("handoff.surface_style must be 'source_native' or 'legacy_framed'")
+        if schema_version in {"1.1", "1.2"} and not nonempty_string(handoff.get("platform_safe_profile")):
+            report.error("handoff.platform_safe_profile must be non-empty for schema 1.1 or 1.2")
         if handoff.get("preserve_rests") is not True:
             report.error("handoff.preserve_rests must be true")
         if not is_number(handoff.get("timing_tolerance_seconds")) or not 0 <= float(handoff["timing_tolerance_seconds"]) <= 0.5:
@@ -779,6 +1054,7 @@ def main() -> int:
             print(
                 "PASS: director score is structurally valid "
                 f"({stats['decisions']} decisions, {stats['phases']} phases, "
+                f"{stats['paragraphs']} semantic paragraphs, "
                 f"{float(stats['rest_ratio']):.1%} rest{observation_note})"
             )
     if report.errors:

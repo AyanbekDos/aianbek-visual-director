@@ -2,7 +2,7 @@
 
 A creative-decision layer for vertical tech videos.
 
-Aianbek Visual Director watches and listens to a complete locked horizontal take before anyone captures B-roll or renders a frame. It builds one global attention arc, decides when evidence is needed, protects moments where the presenter is stronger alone, and hands an explicit director score to the execution layer.
+Aianbek Visual Director watches and listens to a complete locked horizontal take before anyone captures B-roll or renders a frame. It builds one global attention arc, decides when evidence is needed, protects moments where the presenter's delivery should carry the meaning, and hands an explicit director score to the execution layer.
 
 It is not a renderer, transcript-to-B-roll matcher, caption generator, or publishing tool.
 
@@ -15,8 +15,8 @@ This skill separates creative judgment from execution:
 1. Watch the whole performance with picture and sound.
 2. Read the argument and the presenter's energy as one film.
 3. Shape curiosity, question, evidence, understanding, surprise, verdict, and release globally.
-4. Start every interval from visual rest.
-5. Add one evidence carrier only when it changes understanding or trust.
+4. Keep the presenter below and direct the upper footage slot by meaningful spoken paragraphs rather than sentence keywords.
+5. Choose whether each paragraph needs illustration, proof, mechanism, data, identity, reaction, continuation, or a brief rest.
 6. Preserve real UI, documents, physical proof, and sources in their native visual world.
 7. Remove backstage AI context from every viewer-facing word, crop, UI state, and juxtaposition.
 8. Validate the resulting `director-score.json` before capture or rendering.
@@ -25,6 +25,10 @@ This skill separates creative judgment from execution:
 
 - `a_roll_rest`
 - `reaction_punchline`
+- `reaction_meme`
+- `semantic_broll`
+- `editorial_still`
+- `generated_metaphor`
 - `real_ui`
 - `physical_proof`
 - `source_evidence`
@@ -32,6 +36,22 @@ This skill separates creative judgment from execution:
 - `fact_card`
 
 Every active decision names the viewer-state change, proof question, observable outcome, source scope, fallback, and reason it earns screen space.
+
+## Upper-slot editorial grammar
+
+The canvas stays fixed: Aianbek's locked webcam performance remains below while directed footage and visual material run above.
+
+The article analogy is only a selection model for the upper slot. The director groups the take into meaningful spoken paragraphs, then chooses what the upper slot must do for each paragraph:
+
+- illustrate a situation or feeling with B-roll, a photograph, GIF, meme, emoji, or editorial still;
+- prove a claim with real UI, a source, a document, a test, or physical evidence;
+- explain a mechanism;
+- isolate one number, logo, label, or comparison;
+- punctuate a reaction or punchline;
+- continue the current visual while the same idea develops;
+- use a 0.3-1.2 second micro-rest when the lower performance is stronger.
+
+This does not turn the video into a newspaper layout. It does not move the presenter, create magazine pages, or add article-themed chrome. See [`UPPER_SLOT_EDITORIAL_GRAMMAR.md`](skill/aianback-visual-director/references/UPPER_SLOT_EDITORIAL_GRAMMAR.md).
 
 ## Locked contract
 
@@ -81,7 +101,30 @@ python scripts/validate_director_score.py path/to/director-score.json --strict
 
 After real sources and UI states are captured, run the audience-surface gate again on the actual crops, labels, captions, and representative composite frames. A score-stage pass does not automatically approve newly acquired material.
 
-The optional `aianback-webcam-split-montage` skill can execute the score. Another capture/render pipeline can do the same if it preserves the score's carrier, timing, truth, rest, and locked-layer constraints.
+Execution is not bundled. The optional `aianback-webcam-split-montage` skill can execute the score. Another named capture/render pipeline can do the same if it preserves the score's carrier, timing, truth, rest, fixed-split, and locked-layer constraints.
+
+## Candidate acquisition
+
+The director chooses a carrier before any search begins. The optional collector can then prepare a small, unselected shortlist of stock footage or Giphy reaction previews:
+
+```bash
+python scripts/collect_media_candidates.py stock \
+  --upstream "C:/path/to/openmontage" \
+  --output-dir "C:/project/assets/candidates/d04" \
+  --slot-id d04-overload \
+  --query "person overwhelmed by many browser tabs" \
+  --kind video --clips-per-query 3 --orientation landscape
+
+python scripts/collect_media_candidates.py gif \
+  --output-dir "C:/project/assets/candidates/d09" \
+  --slot-id d09-reaction \
+  --query "quiet skeptical reaction" \
+  --limit 3 --download-previews
+```
+
+Stock search requires a compatible local OpenMontage checkout and its configured providers. GIF search requires `GIPHY_API_KEY`. Search rank never selects the edit: every candidate still needs provenance, rights, crop, loop, privacy, and first-time-viewer review.
+
+Real UI and source evidence must come from a public or authorized browser capture. The collector does not turn stock, GIFs, or generated imagery into proof.
 
 ## Author-language memory
 

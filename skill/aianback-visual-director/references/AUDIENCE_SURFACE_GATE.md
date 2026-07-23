@@ -27,8 +27,10 @@ Locked speech and captions remain immutable. If they fail the gate, record a loc
 3. For every viewer-state phase, name the question a first-time viewer is likely to ask next.
 4. Check that the chosen carrier answers that question with public evidence or a clear explanation. Do not paste the team's answer to a different internal question.
 5. Run the zero-context test: a smart viewer who has seen none of the production conversation must understand what the frame is, why it appears now, and what conclusion its evidence supports.
-6. Run the `review-public-copy` context-leak scanner over every text-bearing artifact available at this stage. A zero finding count is only a scanner result, not editorial approval.
-7. Review the complete sequence semantically. Return `PASS` only when no internal conversation is required to understand it and no backstage detail leaks through wording, crop, UI state, or juxtaposition.
+6. Run the 0.5-second identification test on every active upper-stage carrier. A scrolling viewer should recognize the material and its immediate job without reading a full webpage or document.
+7. Check repetition and dead-stage runs. One source must not recur as wallpaper, and an empty persistent upper stage must not run longer than 1.2 seconds.
+8. Run the `review-public-copy` context-leak scanner over every text-bearing artifact available at this stage. A zero finding count is only a scanner result, not editorial approval.
+9. Review the complete sequence semantically. Return `PASS` only when no internal conversation is required to understand it and no backstage detail leaks through wording, crop, UI state, or juxtaposition.
 
 ## Score result
 

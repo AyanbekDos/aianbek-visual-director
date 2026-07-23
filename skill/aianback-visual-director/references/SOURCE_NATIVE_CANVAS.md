@@ -10,7 +10,8 @@ Preserve the material world of every carrier:
 - source evidence remains a recognisable page, document, table, date, and author;
 - physical proof keeps real hands, light, texture, scale, and outcome;
 - a mechanism declares itself as explanation rather than imitating a product;
-- a strong performance may use visual rest.
+- semantic footage, photographs, GIFs, and memes keep their real texture and do not get wrapped in one synthetic skin;
+- a strong performance may use a 0.3-1.2 second micro-rest in a persistent split.
 
 Authorial continuity comes from the arc, evidence choice, timing, and restraint. It does not come from wrapping every source in the same skin.
 
@@ -25,7 +26,9 @@ Require:
 - source-derived color and native source typography;
 - at most one temporary annotation accent;
 - no visible split seam by default;
-- no mutation of locked speech, audio, captions, webcam framing, or safe composition.
+- no mutation of locked speech, audio, captions, webcam framing, or safe composition;
+- no empty persistent upper-stage run longer than 1.2 seconds;
+- no repeated source page or dense screenshot used as wallpaper.
 
 Allow `legacy_framed` only when reproducing an explicitly approved historical project. Never restyle old work implicitly.
 
@@ -46,7 +49,7 @@ Before approving a carrier, ask:
 
 1. Does this treatment preserve the source's own visual identity?
 2. Is every overlay doing a specific evidence or attention job?
-3. Would the moment become stronger if the upper stage simply held or rested?
+3. Would the moment become stronger with a brief micro-rest, a low-load hold, or a semantic reaction carrier?
 4. When blurred or viewed silently, does the frame read as the actual material or as a generic AI dashboard?
 5. Does the crop serve a first-time viewer without exposing account state, internal filenames, prompts, chat residue, or production-only labels?
 

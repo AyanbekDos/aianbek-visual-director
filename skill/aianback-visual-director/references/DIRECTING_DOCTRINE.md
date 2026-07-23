@@ -4,30 +4,34 @@
 
 1. Creative mandate
 2. Full-take reading model
-3. Viewer-state dramaturgy
-4. Global rhythm
-5. Carrier decisions
-6. Attention choreography
-7. Truth and lock protection
-8. Subtraction and review gates
-9. Handoff boundary
+3. Upper-slot editorial grammar
+4. Viewer-state dramaturgy
+5. Global rhythm
+6. Carrier decisions
+7. Attention choreography
+8. Truth and lock protection
+9. Subtraction and review gates
+10. Handoff boundary
 
 ## 1. Creative mandate
 
 Direct a vertical tech story, not a sequence of decorated sentences.
 
-The lower webcam carries Aianbek's presence continuously. The upper stage has to earn its use. Its jobs are limited to:
+Preserve the approved canvas: visual material in the upper slot and Aianbek's locked webcam performance in the lower slot. Use editorial thinking only to decide how the upper slot responds to meaningful spoken paragraphs. Do not literalize the analogy into a magazine layout or a changing full-frame page system.
+
+The locked performance carries Aianbek's presence. The fixed split is the composition contract, not the visual style: the upper material may change its source, texture, density, and editorial job while Aianbek remains below. Every upper-slot decision has to earn its use. Its jobs are limited to:
 
 - proving that something exists or happened;
 - making an invisible mechanism immediately legible;
 - grounding a claim in an authoritative source;
 - making a physical artifact or measured result tangible;
 - isolating one decisive fact or contrast;
-- deliberately withdrawing so delivery, reaction, or judgment can land.
+- externalizing a feeling, social situation, analogy, or comic recognition through semantic footage, a still, or a reaction insert;
+- deliberately withdrawing for a micro-beat so delivery, reaction, or judgment can land.
 
 Optimize in this order:
 
-1. Retention through unanswered but fair questions.
+1. Scroll-stop and retention through instantly legible change plus unanswered but fair questions.
 2. Understanding through causal visual structure.
 3. Trust through real evidence and declared uncertainty.
 4. Aianbek's authorship through performance-aware timing.
@@ -83,9 +87,31 @@ After choosing a carrier, choose its material world. A website keeps its native 
 
 ### Pass D - whole-film composition
 
-Lay every candidate carrier on one timeline. Look for monotony, proof clusters, repeated moves, excessive density, and places where the film never breathes. Rebalance globally before polishing any local scene.
+Lay every candidate carrier on one timeline. Group speech into semantic paragraphs and compare the upper-slot function of adjacent decisions. Look for monotony, proof clusters, repeated moves, excessive density, redundant illustration, and places where the film never breathes. Rebalance globally before polishing any local scene.
 
-## 3. Viewer-state dramaturgy
+## 3. Upper-slot editorial grammar
+
+Use `references/UPPER_SLOT_EDITORIAL_GRAMMAR.md` as the operating model.
+
+The semantic paragraph is larger than a spoken sentence and smaller than a dramatic phase. It exists until one argument job is complete. Every upper-slot unit declares:
+
+- `role`: whether the upper slot illustrates, proves, explains, quantifies, identifies, reacts, continues, or briefly rests;
+- `paragraph_idea`: the one claim, question, feeling, or turn the spoken paragraph carries;
+- `visual_relation`: whether the upper visual proves, explains, externalizes, contrasts, punctuates, bridges, or intentionally adds nothing;
+- `source_caption`: specific attribution when trust depends on origin;
+- `exit_condition`: the observable moment when the insert has completed its job.
+
+Use the article analogy as a selection rhythm:
+
+`spoken paragraph -> upper-slot illustration or evidence -> implication in speech -> reaction or hold -> next paragraph`
+
+This sequence may span several decisions. Do not turn it into a mechanical shot template.
+
+An upper visual can precede the decisive words to create a question, arrive during them to clarify the point, or follow them as proof or punchline. A screenshot can function as evidence, a number as data, a logo as identity, and a meme as reaction. Their order is chosen by the argument, not by a keyword or a quota.
+
+Locked captions remain a protected speech layer. Headlines, pull quotes, labels, logos, numbers, and source captions may appear in the upper slot when they add structure or provenance; they may not paraphrase every sentence into a second subtitle stream.
+
+## 4. Viewer-state dramaturgy
 
 Use state changes, not content categories, as the dramatic spine. A common arc is:
 
@@ -113,34 +139,53 @@ Surprise comes from a changed model or unexpected evidence. A random transition,
 
 After a strong reveal or verdict, give the viewer time to absorb it. A 300-700 ms micro-rest can separate actions; a longer `a_roll_rest` can return emotional ownership to Aianbek.
 
-## 4. Global rhythm
+## 5. Global rhythm
 
 Cut at semantic and performance boundaries, never to satisfy a fixed beat interval.
 
-Use three scales of rhythm:
+Use four scales of rhythm:
 
 1. **Film scale** - alternate inquiry, proof, reflection, and release.
-2. **Sequence scale** - keep a coherent carrier long enough to establish, act, reveal, and hold.
-3. **Gesture scale** - align attention shifts to spoken emphasis, gaze, motion, or silence without chasing every word.
+2. **Paragraph scale** - give each complete spoken idea one controlling upper-slot job.
+3. **Upper-slot scale** - keep one carrier long enough to establish, advance, reveal, and exit.
+4. **Gesture scale** - align attention shifts to spoken emphasis, gaze, motion, or silence without chasing every word.
+
+### Persistent-split contract
+
+When the webcam remains locked below and the upper stage cannot collapse, a long blank field reads as missing work, not restraint. Treat the upper stage as continuously directed.
+
+- No empty or neutral upper field may run longer than 1.2 seconds.
+- Keep the upper slot continuously directed through active material, meaningful holds, and earned micro-rests. Do not fill it to hit a numerical quota.
+- A viewer must identify the material and its job within about 0.5 seconds. A full webpage that requires reading fails this test.
+- Show one GitHub, article, or document proof once. Repeat a source only when the new appearance creates a visibly different payoff.
+- Do not use the same source in more than two decisions without an explicit accumulation reason.
+- Do not let a source screenshot remain unchanged for more than about 2-4 seconds. Crop to the decisive object, state, or phrase and leave before the viewer starts scanning the page.
+- Use semantic B-roll, editorial stills, physical analogies, and reaction inserts to keep the visual question alive between proof blocks.
+
+### Fixed-canvas contract
+
+Keep `split_safe` for the complete film: footage and visual material above, Aianbek's locked webcam performance below. Create rhythm through upper-slot carrier choice, crop, motion, density, and semantic continuity, not by moving the presenter or turning the whole frame into changing layouts.
+
+The fixed split is the schema `1.2` composition contract. It is not permission for a static template: disconnected asset replacement inside the upper slot still fails. The final composite must pass the current versioned TikTok/Reels union mask; face core, eyes, mouth, meaningful gestures, captions, and critical evidence may not intersect exclusion zones.
 
 ### Density rules
 
 - Prefer one 8-15 second real interaction over four disconnected UI snippets.
 - Hold readable proof or source evidence about 2-4 seconds when the viewer must inspect it.
 - Permit fast states only when each state adds information to the same causal sequence.
-- Avoid more than two dense active carriers without a visual rest or a markedly quieter hold.
+- Avoid more than two dense active carriers without a markedly quieter semantic hold, physical texture, or 0.3-1.2 second micro-rest.
 - Count a quiet held result as rhythm; movement is not required.
 - Reuse a motif only when it accumulates meaning. Do not use it as wallpaper.
 
-### Rest budget
+### Micro-rest budget
 
 Plan rest explicitly. Rest can be:
 
 - the previous evidence held without new motion;
 - a quiet crop that contains no new claim;
-- no upper insert while the webcam remains authoritative.
+- no upper insert for 0.3-1.2 seconds while a gesture or reveal lands.
 
-If a neutral upper field is technically required, derive it from adjacent source or webcam luminance. Do not turn rest into a branded dark dashboard.
+If the top remains technically visible for longer than 1.2 seconds, use a low-cognitive-load active carrier: hold the last meaningful object, show a slow physical detail, continue a semantic texture, or use an authorized reaction insert. A blank wall is not a long-form rest.
 
 Do not place a headline in a rest. Do not let an idle cursor or looping particles turn rest into ambient noise.
 
@@ -148,11 +193,11 @@ Do not place a headline in a rest. Do not let an idle cursor or looping particle
 
 Name the semantic reason for every transition. Prefer object carry-over, match cuts, shared axes, focus shifts, and clean cuts. Use a transition family consistently inside one sequence, then change it only when the concept changes.
 
-## 5. Carrier decisions
+## 6. Carrier decisions
 
 ### `a_roll_rest`
 
-Choose when:
+Use as a 0.3-1.2 second micro-rest in the persistent split. Choose when:
 
 - a question is more compelling on the face;
 - laughter, apology, frustration, or warmth is the content;
@@ -162,6 +207,8 @@ Choose when:
 
 Required outcome: the viewer attends to Aianbek. The upper stage introduces no new semantic load.
 
+If the performance needs longer ownership while the upper panel remains visible, hold a meaningful prior object or choose low-load semantic footage. Do not render a blank wall for the duration of the sentence.
+
 Do not render an empty UI frame, gradient, grid, status system, or decorative motion to signify rest.
 
 ### `reaction_punchline`
@@ -169,6 +216,22 @@ Do not render an empty UI frame, gradient, grid, status system, or decorative mo
 Choose for a comic reversal, blunt verdict, self-aware aside, or ritual sign-off. Preserve timing before and after the line. Permit at most one short support accent and remove it if the face is stronger alone.
 
 Never turn an opinion into a fact card merely to make it feel authoritative.
+
+### `reaction_meme`
+
+Choose for instant social recognition, irony, disbelief, recoil, or a comic reversal. Use 0.5-2.0 seconds, enter on the exact performance beat, and cut before the loop becomes wallpaper. The reaction must be understandable without reading embedded text. Record rights and source provenance; a familiar movie or television clip is not automatically cleared.
+
+### `semantic_broll`
+
+Choose when the viewer needs to feel a situation before hearing its explanation: obsessive iteration, suspicious polish, information overload, being tricked by fine print, handing someone a useful tool, or waiting for a reveal. Search for a concrete physical situation and action, not a noun from the transcript. It may establish emotion or analogy but cannot prove a product claim or external fact.
+
+### `editorial_still`
+
+Choose one photographic or meme-like image when motion would dilute the idea. Use a deliberate punch-in, parallax, crop change, or short hold. The image must read in under 0.5 seconds and carry one conclusion. Dense pages, galleries, and full README screenshots do not qualify.
+
+### `generated_metaphor`
+
+Choose only for a conceptual idea that real footage cannot express cleanly. Make the image unmistakably editorial and avoid fake readable text, brands, dashboards, articles, or product states. It explains; it never proves.
 
 ### `real_ui`
 
@@ -220,7 +283,7 @@ Choose for one verified number, price, comparison, or conclusion that needs read
 
 Use one fact. If several facts are necessary, build a coherent comparison sequence or return to source evidence.
 
-## 6. Attention choreography
+## 7. Attention choreography
 
 Build the action in this order:
 
@@ -237,7 +300,7 @@ Rules:
 - Leave through a semantic transition; do not mechanically zoom back after every focus move.
 - Check the final vertical composite, not only the square top stage.
 
-## 7. Truth and lock protection
+## 8. Truth and lock protection
 
 ### Audience-surface gate
 
@@ -281,16 +344,18 @@ The director score may be complete while release remains blocked. Rendering or p
 - Generated editorial image -> metaphor only, never factual UI, logos, articles, or metrics.
 - Official logo -> authoritative brand source and preserved proportions.
 
-## 8. Subtraction and review gates
+## 9. Subtraction and review gates
 
 For each active decision, ask:
 
 - Would the viewer understand less if this visual vanished?
+- Would a scrolling viewer understand what it is within 0.5 seconds?
 - Does it answer a proof question or only echo a noun?
 - Does it arrive after context exists?
 - Is the payoff visible?
 - Does it compete with a stronger expression or gesture?
 - Is it too similar to the previous carrier?
+- Has this exact source already appeared, and does the repetition add a new payoff?
 - Is its factual scope honest?
 - Is there enough time to read it?
 
@@ -301,14 +366,18 @@ Review the full score for:
 - a legible viewer-state arc;
 - at least one genuine proof block when the argument needs proof;
 - rests around the strongest human beats;
+- no empty persistent upper-stage run longer than 1.2 seconds;
+- no repeated source tour or dense screenshot reading task;
 - no permanent browser/dashboard shell;
 - no fixed metronomic scene length;
+- no static or disconnected upper-slot sequence hiding behind the approved fixed split;
+- no platform-mask collision by face, gesture, caption, or critical proof;
 - no fake screenshots, fake tests, or unsupported source cards;
 - no mutation of locked layers.
 
-## 9. Handoff boundary
+## 10. Handoff boundary
 
-The director score states creative intent, evidence burden, timing, truth status, and fallback. The montage layer turns approved decisions into capture manifests, sources, motion recipes, `visual_plan.json` v2, the silent top timeline, and the safe composite.
+The director score states creative intent, evidence burden, timing, truth status, layout rhythm, and fallback. The montage layer turns approved decisions into capture manifests, sources, motion recipes, `visual_plan.json` v2, `platform-safe-layout.json`, the silent top timeline, the red-zone proxy, and the safe composite.
 
 Execution may refine exact crop, selector, easing, or asset path. It must return for director review before changing:
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Aianbek Visual Director"
-  short_description: "Direct evidence-led stories from locked takes"
-  default_prompt: "Use $aianback-visual-director to watch this locked take and create an evidence-led director score before any rendering."
+  short_description: "Direct the upper visual track by story meaning"
+  default_prompt: "Use $aianback-visual-director to watch this locked take and produce a fixed-split director score whose upper visual track follows semantic paragraphs, evidence, and reactions."
