@@ -22,7 +22,7 @@ Only explicit preferences become learned signals.
 
 ## 2. Candidate baseline
 
-Current directed work suggests these observations. Treat them as candidates until Aianbek confirms them across decisions:
+Calibration material may suggest these observations. Treat them as candidates until Aianbek confirms them across decisions:
 
 - Contrarian hooks work through a real imperfect prop, direct eye contact, laughter, and a blunt thesis.
 - The voice mixes serious technical judgment with colloquial phrasing instead of polished corporate distance.
@@ -45,9 +45,14 @@ Confirmed by Aianbek on 2026-07-21 for future work:
 - Dark treatment is allowed when the real source, physical scene, or idea calls for it. It is not the default house skin.
 - Prefer source-native materials: real UI, documents, physical proof, and observable results should preserve their own type, palette, texture, and spatial logic.
 - The canvas should disappear. Authorial continuity should come from judgment, rhythm, proof choice, and restraint.
-- A strong A-roll beat may leave the upper stage quiet. Do not fill visual rest because a slot exists.
-
-The instruction not to change the already completed video is a project constraint, not a permanent style rule. Apply the preferences above to future scores and renders without retroactively restyling approved work.
+- A persistent upper split may use only a brief 0.3-1.2 second empty micro-rest. A long blank or beige upper field reads as unfinished and is rejected even when the face remains strong.
+- Reject repeated GitHub, README, document, or website screenshots that ask a TikTok viewer to read. Establish a factual source once, crop to one decisive target, and leave.
+- Prefer semantic stock footage, photographs, GIFs, and memes when they make a feeling, situation, analogy, or punchline instantly legible. They are active carriers, not emergency decoration.
+- In a persistent split, target a continuously directed upper stage with low-load semantic holds between dense proof blocks. Do not confuse restraint with an empty slot.
+- Preserve the fixed composition with directed footage and visual material above and Aianbek's locked webcam performance below.
+- Use article-style illustration logic only inside the upper slot: divide speech into meaningful paragraphs, then choose an illustration, proof, mechanism, number, logo, reaction, continuation, or micro-rest for the paragraph.
+- Require every upper-slot visual to prove, explain, externalize, contrast, punctuate, or bridge one specific paragraph-level idea. Reject disconnected AI-looking clip sequences even when each asset matches a nearby word.
+- Treat headlines, pull quotes, numbers, infographics, logos, emoji, memes, screenshots, GIFs, and B-roll as upper-slot editorial devices, not as decoration or a second caption track.
 
 ## 4. What memory may learn
 
@@ -55,11 +60,11 @@ Record preferences at the level of reasons and conditions:
 
 Good learned signal:
 
-`Reject dense top graphics during blunt judgments because the face carries the authority.`
+`During a blunt judgment, use a brief reaction insert or low-load semantic hold; do not leave the persistent upper stage blank for several seconds.`
 
 Weak learned signal:
 
-`Never use fact cards.`
+`Always use GIFs.`
 
 Useful dimensions:
 

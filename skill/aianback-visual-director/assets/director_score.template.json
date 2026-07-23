@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.2",
   "score_id": "replace-with-project-score-id",
   "created_at": "YYYY-MM-DDTHH:MM:SSZ",
   "status": "draft",
@@ -89,6 +89,37 @@
     "transition_language": [],
     "anti_repetition_rules": []
   },
+  "layout_rhythm": {
+    "strategy": "Keep footage and visual material above and Aianbek's locked webcam performance below.",
+    "target_profile": "crosspost_conservative_2026_07_22",
+    "presenter_visibility_policy": "persistent_source_frame",
+    "states": [
+      {
+        "id": "layout-01",
+        "start": 0.0,
+        "end": 1.0,
+        "mode": "split_safe",
+        "reason": "Preserve the approved upper-footage/lower-presenter composition."
+      }
+    ],
+    "fixed_layout_approval": null
+  },
+  "upper_stage_grammar": {
+    "layout_contract": "persistent_split_top_visuals_bottom_presenter",
+    "paragraph_strategy": "Group locked speech by complete argument jobs, not sentence keywords.",
+    "sequence_strategy": "Let upper-slot material illustrate, prove, explain, identify, quantify, punctuate, continue, or briefly rest.",
+    "caption_policy": "Locked speech captions remain separate from upper-slot editorial copy.",
+    "paragraphs": [
+      {
+        "id": "paragraph-01-hook",
+        "start": 0.0,
+        "end": 1.0,
+        "controlling_idea": "Replace with the complete argument job carried by this paragraph.",
+        "viewer_question": "What should the viewer need answered here?",
+        "upper_slot_job": "Describe what the fixed upper slot must do for this paragraph."
+      }
+    ]
+  },
   "evidence_requirements": [],
   "decisions": [
     {
@@ -102,6 +133,13 @@
         "end": 1.0,
         "text": "[silence or exact locked words]",
         "timing_source": "Replace with timing artifact"
+      },
+      "upper_slot_unit": {
+        "role": "micro_rest",
+        "paragraph_idea": "Aianbek's performance establishes the film.",
+        "visual_relation": "none",
+        "source_caption": null,
+        "exit_condition": "Resume upper-slot material when the opening performance beat lands."
       },
       "viewer_state_in": "neutral",
       "viewer_state_out": "curious",
@@ -163,13 +201,16 @@
     "creative_authority": "director_score",
     "visual_plan_schema": "2.0",
     "surface_style": "source_native",
+    "platform_safe_profile": "crosspost_conservative_2026_07_22",
     "timing_tolerance_seconds": 0.25,
     "preserve_rests": true,
     "forbid": [
       "mutating locked speech, audio, captions, webcam framing, or safe composition",
       "fabricating real UI, sources, tests, metrics, or logos",
-      "filling an approved rest without director review",
+      "extending a micro-rest beyond 1.2 seconds or leaving the persistent upper stage unexplained",
+      "repeating a dense website, repository, README, or document source without a new visible payoff",
       "adding permanent gradients, grids, cyan glow, glass cards, pseudo-HUD chrome, decorative footers, or a visible seam",
+      "flattening semantic paragraphs into disconnected asset swaps or a second caption stream",
       "leaking prompts, chat history, internal paths or filenames, debug state, private account chrome, production notes, or unexplained agent terminology"
     ],
     "required_outputs": [
@@ -177,6 +218,9 @@
       "source_ledger.json",
       "silent top timeline",
       "safe composite QA",
+      "platform-safe-layout.json",
+      "red-zone review proxy",
+      "current platform preview evidence",
       "audience_surface_qa"
     ]
   }

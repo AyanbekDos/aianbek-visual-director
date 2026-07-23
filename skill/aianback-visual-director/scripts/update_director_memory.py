@@ -19,6 +19,10 @@ VERDICTS = {"approved", "rejected", "revised"}
 CARRIERS = {
     "a_roll_rest",
     "reaction_punchline",
+    "reaction_meme",
+    "semantic_broll",
+    "editorial_still",
+    "generated_metaphor",
     "real_ui",
     "physical_proof",
     "source_evidence",

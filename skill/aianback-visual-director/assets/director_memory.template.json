@@ -23,6 +23,13 @@
       "rule": "Allow visual rest when A-roll is stronger.",
       "reason": "Do not fill an upper slot merely because it exists.",
       "conditions": ["strong delivery", "reaction", "verdict", "rest"]
+    },
+    {
+      "status": "explicit",
+      "confirmed_at": "2026-07-23",
+      "rule": "Keep Aianbek below and directed footage above; use article-style illustration logic only to select upper-slot material for meaningful spoken paragraphs.",
+      "reason": "The fixed split preserves presenter continuity while paragraph-level selection prevents disconnected upper-slot asset churn.",
+      "conditions": ["future vertical tech videos", "upper-slot visual grammar"]
     }
   ],
   "signals": {
